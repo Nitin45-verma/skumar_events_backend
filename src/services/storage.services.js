@@ -11,7 +11,6 @@ async function uploadImage(buffer){
         file: buffer.toString("base64"),
         fileName: "image.jpg"
     })
-
     return result; 
 }
 

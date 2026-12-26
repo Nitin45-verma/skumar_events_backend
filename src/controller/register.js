@@ -1,5 +1,6 @@
 const Admin = require("../module/adminModule");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 
 const registerAdmin = async (req, res) => {
     const { name, email, password, role } = req.body;
@@ -20,6 +21,9 @@ const registerAdmin = async (req, res) => {
             password: hashedPassword,
             role: role
         });
+
+        const token = jwt.sign({ id: admin._id, role: admin.role }, process.env.JWT_SECRET);
+        res.cookie("token", token);
         res.status(201).json({ message: "Admin registered successfully" });
     } catch (error) {
         console.log(error);
@@ -27,4 +31,26 @@ const registerAdmin = async (req, res) => {
     }
 };
 
-module.exports = { registerAdmin };
+const Login = async (req, res) => {
+    const { email, password } = req.body
+
+    try {
+        const admin = await Admin.findOne({ email })
+        if (!admin) {
+            return res.status(404).json({ message: "Admin not found" })
+        }
+
+        const isMatch = await bcrypt.compare(password, admin.password)
+        if (!isMatch) {
+            return res.status(401).json({ message: "Invalid credentials" })
+        }
+
+        const token = jwt.sign({ id: admin._id, role: admin.role }, process.env.JWT_SECRET, { expiresIn: "1h" })
+        res.status(200).json({ token })
+    } catch (error) {
+        console.log("Login error:", error)
+        res.status(500).json({ message: "Server error" })
+    }
+}
+
+module.exports = { registerAdmin, Login };

@@ -15,7 +15,9 @@ const createPost = async (req, res) => {
     });
 
     res.json({ message: "Post created successfully", post: { title, image: imageResult.url } });
-}
+};
+
+
 
 
 module.exports = {

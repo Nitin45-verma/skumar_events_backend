@@ -2,8 +2,7 @@ const express = require("express");
 const multer = require("multer");
 const { createPost } = require("../controller/postApi");
 const { getPost } = require("../controller/getApi");
-const { Login } = require("../controller/adminLogin");
-const { registerAdmin } = require("../controller/register");
+const { registerAdmin , Login } = require("../controller/register");
 const authMiddleware = require("../middleware/auth");
 const Routes = express.Router();
 

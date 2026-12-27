@@ -9,8 +9,8 @@ const Routes = express.Router();
 
 const upload = multer({ storage: multer.memoryStorage() });
 
-Routes.post("/post", upload.single("image"), createPost);
-Routes.get("/data", getPost);
+Routes.post("/post",  authMiddleware, upload.single("image"),createPost);
+Routes.get("/data", authMiddleware, getPost);
 Routes.post("/login", Login);
 Routes.post("/register", registerAdmin);
 
